@@ -10,18 +10,27 @@
     <!-- Load FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Load React & ReactDOM via CDN -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Import Maps: Memberitahu browser di mana mencari modul React -->
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+            "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime"
+        }
+    }
+    </script>
+    
     <!-- Load Babel for compiling JSX in the browser -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans">
     <div id="root"></div>
 
-    <script type="text/babel">
-        // Menggunakan React Hooks dari objek global
-        const { useState, useEffect } = React;
+    <!-- Tambahkan data-type="module" agar browser mengizinkan sintaks 'import' -->
+    <script type="text/babel" data-type="module">
+        import React, { useState, useEffect } from 'react';
+        import { createRoot } from 'react-dom/client';
 
         const DPL_OPTIONS = [
             "Keimanan dan ketakwaan terhadap Tuhan YME",
@@ -865,11 +874,21 @@
 
                     </div>
                 </main>
+                
+                {/* FOOTER */}
+                <footer className="bg-slate-900 py-6 mt-8 border-t border-slate-800">
+                    <div className="max-w-7xl mx-auto px-4 text-center">
+                        <p className="text-slate-400 text-sm tracking-wide">
+                            Created by <span className="text-indigo-400 font-semibold">@budhisant</span> &copy; 2026
+                        </p>
+                    </div>
+                </footer>
+
                 </div>
             );
         }
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
+        const root = createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
 </body>
