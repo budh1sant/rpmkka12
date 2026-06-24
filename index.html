@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPM Generator SMKN 12 Surabaya</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const DPL_OPTIONS = [
+            "Keimanan dan ketakwaan terhadap Tuhan YME",
+            "Kewargaan",
+            "Kesehatan",
+            "Komunikasi",
+            "Kolaborasi",
+            "Kemandirian",
+            "Penalaran Kritis",
+            "Kreativitas"
+        ];
+
+        const dataKurikulum = [
+            {
+                elemen: "Berpikir komputasional",
+                cp: "Peserta didik mampu menerapkan berpikir komputasional untuk memecahkan permasalahan pada objek sesuai bidang keahlian",
+                materi: "- Peta Konsep\n- Peta Konsep produk/jasa bidang keahlian\n- Deskripsi produk/Jasa bidang keahlian\n- Dasar Diagram alir\n- Simbol Diagram Alir\n- Aturan pembuatan\n- Percabangan\n- Pengulangan",
+                tp: [
+                    "1.1 Memahami konsep berpikir komputasional dalam memecahkan masalah",
+                    "1.2 Mengidentifikasi teknik berpikir komputasional sesuai dengan masalah yang dihadapi",
+                    "1.3 Menyusun peta konsep hasil dari berpikir komputasional",
+                    "1.4 Menerapkan berpikir komputasional dengan menggunakan diagram alir"
+                ]
+            },
+            {
+                elemen: "Literasi Digital",
+                cp: "Peserta didik mampu menerapkan produksi dan diseminasi konten digital dalam bentuk sajian multimedia sesuai dengan bidang keahlian",
+                materi: "- Alat, bahan, dan fitur pendukung pembuatan Produk/Jasa sesuai bidang Keahlian",
+                tp: [
+                    "2.1 Mengidentifikasi aplikasi kecerdasan artifisial (KA) yang digunakan dalam proses pembuatan produk atau jasa digital",
+                    "2.2 Menggunakan aplikasi Kecerdasan Artifisial (KA) untuk mendukung produksi dan diseminasi konten digital",
+                    "2.3 Menerapkan hasil produksi konten digital dalam bentuk sajian multimedia",
+                    "2.4 Mendiseminasikan konten digital yang diproduksi melalui platform digital secara relevan, etis dan bertanggung jawab"
+                ]
+            },
+            {
+                elemen: "Algoritma Pemrograman",
+                cp: "Peserta didik mampu membandingkan beberapa algoritma dan menerapkan algoritma pemrograman untuk menghasilkan aplikasi.",
+                materi: "- Mengoperasikan Tools koding sederhana\n- Pemrograman KA berbasis visual",
+                tp: [
+                    "3.1 Memahami konsep dan membandingkan beberapa algoritma dasar pemrograman",
+                    "3.2 Membuat aplikasi sederhana menggunakan tools koding sederhana",
+                    "3.3 Mengevaluasi program sederhana yang dibuat"
+                ]
+            },
+            {
+                elemen: "Analisis Data",
+                cp: "Peserta didik mampu memahami konsep dasar basis-data dan menerapkan pengolahan data pada basis data",
+                materi: "Analisis data untuk:\n- Tren Pasar\n- Tren Produk dan jasa",
+                tp: [
+                    "4.1 Memahami Konsep Dasar Basis Data",
+                    "4.2 Memahami Konsep Dasar Analisis Data",
+                    "4.3 Menerapkan pengolahan data pada basis data",
+                    "4.4 Menganalisis basis data untuk tren pasar dan tren produk/jasa"
+                ]
+            },
+            {
+                elemen: "Literasi dan Etika Kecerdasan Artifisial",
+                cp: "Peserta didik mampu memahami prinsip kerja teknologi kecerdasan artifisial secara tepat guna dan bertanggungjawab pada bidang keahlian dengan memperhatikan aspek etika, keamanan data dan dampak sosial penggunaannya.",
+                materi: "Pengantar literasi kecerdasan artifisial:\n- Asesmen Dampak KA\n- Mekanisme pengelolaan dan perlindungan KA\n- Kebijakan data\n- Pengembangan dan Kerjasama Internasional\n- Lingkungan dan Ekosistem\n- Gender\n- Budaya",
+                tp: [
+                    "5.1 Menjelaskan prinsip kerja teknologi kecerdasan artifisial dan penerapannya secara tepat guna dan bertanggung jawab",
+                    "5.2 Menganalisis aspek etika, keamanan data, dan dampak sosial penggunaan Kecerdasan Artifisial"
+                ]
+            },
+            {
+                elemen: "Pemanfaatan dan Pengembangan Kecerdasan Artifisial",
+                cp: "Peserta didik mampu menerapkan prompt engineering pada KA generatif sebagai evaluasi dari pemahaman rencana proyek, desain dan pengembangan produk/jasa.",
+                materi: "- Perencanaan Proyek menggunakan peta konsep\n- Desain Produk/Jasa\n- Pengembangan produk/jasa dengan Generative KA\n- Evaluasi",
+                tp: [
+                    "6.1 Merancang peta konsep dan struktur outline produk/jasa",
+                    "6.2 Membuat prototipe desain dengan mempertimbangkan aspek fungsionalitas, estetika, dan keberlanjutan",
+                    "6.3 Memahami prompt engineering untuk kecerdasan artifisial (KA) generatif",
+                    "6.4 Menerapkan prompt engineering kecerdasan artifisial (KA) generatif untuk menghasilkan sebuah produk/jasa",
+                    "6.5 Melakukan evaluasi terhadap produk/jasa yang dihasilkan prompt kecerdasan artifisial (KA) generatif"
+                ]
+            }
+        ];
+
+        const jurusanData = {
+            "Seni Pedalangan": {
+                materi: "Pengenalan AI Text-to-Speech (TTS) & Generasi Naskah",
+                tujuan: "Siswa mampu memahami konsep AI generatif untuk memodifikasi naskah lakon pendek dan mensintesis suara tokoh pewayangan.",
+                pemanfaatanDigital: "Laptop, Proyektor, ChatGPT/Claude (Text Generation), ElevenLabs (Voice Synthesis)",
+                awal: "Orientasi kontekstual mengenai evolusi pertunjukan wayang di era digital. Memotivasi siswa dengan mendengarkan contoh sintesis suara AI berlogat Jawa.",
+                memahami: "1. Mengamati demonstrasi antarmuka aplikasi AI Generatif.\n2. Mengidentifikasi anatomi 'prompt' yang baik untuk kebutuhan seni pertunjukan.",
+                mengaplikasi: "1. Menyusun prompt untuk menghasilkan variasi naskah lakon pendek.\n2. Melatih model TTS dengan input teks naskah untuk menghasilkan audio pewayangan.",
+                merefleksi: "1. Mengevaluasi artikulasi dan emosi dari suara hasil generate AI.\n2. Mendiskusikan batasan AI dalam meniru esensi 'Rasa' dari seorang Dalang manusia.",
+                penutup: "Menyimpulkan peran AI sebagai asisten kreatif dalang, bukan pengganti. Melakukan asesmen mandiri melalui rubrik performa."
+            },
+            "Seni Musik": {
+                materi: "Algorithmic Composition & AI Audio Processing",
+                tujuan: "Siswa mampu menerapkan parameter algoritma dasar untuk menciptakan loop musik sederhana menggunakan AI secara kreatif.",
+                pemanfaatanDigital: "Laptop, Headphone, Sonic Pi (Live Coding) / Suno AI, DAW dasar.",
+                awal: "Apersepsi mengenai komposer modern yang menggunakan algoritma komputer. Mendengarkan sampel musik murni buatan AI.",
+                memahami: "1. Membedah struktur lagu (tempo, pitch, loop) dan korelasinya dengan baris kode.\n2. Memahami antarmuka platform Algorithmic Composition.",
+                mengaplikasi: "1. Mengetik parameter koding (variabel tempo, instrumen) untuk menyusun komposisi 16 bar.\n2. Menggenerasi dan mengatur ulang track audio menggunakan platform AI.",
+                merefleksi: "1. Mendengarkan hasil karya secara bergantian.\n2. Membandingkan kompleksitas melodi buatan algoritma dengan kepekaan harmoni musisi manusia.",
+                penutup: "Refleksi sejawat atas karya loop musik yang dihasilkan. Guru memberikan penguatan terkait etika sampling audio."
+            },
+            "Seni Teater": {
+                materi: "Analisis Sentimen Naskah Teater menggunakan AI",
+                tujuan: "Siswa mampu menggunakan tools AI untuk menganalisis sentimen emosi dari sebuah naskah teater guna menentukan tata cahaya yang tepat.",
+                pemanfaatanDigital: "Laptop/PC, ChatGPT/Claude (NLP), Software Desain Tata Cahaya dasar.",
+                awal: "Tanya jawab mengenai pentingnya tata cahaya dalam membangun emosi teater.",
+                memahami: "1. Konsep emosi dalam naskah dan hubungannya dengan data teks.\n2. Mengenal AI Natural Language Processing (NLP).",
+                mengaplikasi: "1. Membedah emosi naskah menggunakan AI.\n2. Merancang prompt untuk memvisualisasikan set panggung.",
+                merefleksi: "1. Diskusi kesesuaian hasil analisis AI dengan interpretasi manusia (sutradara).\n2. Mengkritisi bias AI pada karya seni.",
+                penutup: "Penyusunan kesimpulan akhir dan pembagian tugas untuk pertemuan selanjutnya."
+            },
+            "Seni Tari": {
+                materi: "Computer Vision untuk Analisis Gerak Tari",
+                tujuan: "Siswa mampu memahami konsep dasar Computer Vision dan Motion Tracking AI untuk merekam postur gerak tari.",
+                pemanfaatanDigital: "Kamera web, Laptop, Platform PoseNet/MediaPipe.",
+                awal: "Menampilkan video motion tracking dalam pembuatan film animasi 3D/Games.",
+                memahami: "1. Memahami cara AI mengenali titik koordinat sendi tubuh (skeleton tracking).\n2. Mempelajari antarmuka aplikasi motion tracking.",
+                mengaplikasi: "1. Merekam satu ragam gerak tari di depan kamera.\n2. Mengolah data koordinat gerak menjadi visualisasi dasar di layar.",
+                merefleksi: "1. Mengevaluasi akurasi AI dalam membaca gerak tari tradisional yang rumit.\n2. Mendiskusikan potensi teknologi untuk koreografi digital.",
+                penutup: "Refleksi pencapaian hari ini dan penugasan analisis gerak tari."
+            },
+            "Seni Karawitan": {
+                materi: "Digitalisasi Notasi & Generative Gamalan",
+                tujuan: "Siswa memahami dasar logika pemrograman array untuk menyimpan notasi kepatihan dan mengeksplorasi AI generatif melodi.",
+                pemanfaatanDigital: "Laptop, Software pencatat notasi digital, Platform AI Music.",
+                awal: "Diskusi mengenai tantangan pelestarian seni karawitan di era modern.",
+                memahami: "1. Memahami konsep struktur data Array dalam koding.\n2. Menyelaraskan notasi kepatihan dengan sistem digital.",
+                mengaplikasi: "1. Memasukkan deret notasi ke dalam sistem.\n2. Menggunakan AI untuk men-generate pola balungan baru secara acak (randomize).",
+                merefleksi: "1. Memainkan hasil generate AI menggunakan instrumen gamelan asli.\n2. Mengkaji nilai 'Rasa' pada komposisi mesin vs manusia.",
+                penutup: "Kesimpulan pembelajaran dan evaluasi hasil praktik."
+            },
+            "Desain Komunikasi Visual (DKV)": {
+                materi: "Prompt Engineering & Generative AI (Image)",
+                tujuan: "Siswa mampu merumuskan 'Prompt' yang presisi pada platform AI Image Generator untuk memproduksi referensi visual/moodboard.",
+                pemanfaatanDigital: "Laptop/PC, Midjourney/Stable Diffusion/Bing Image Creator.",
+                awal: "Menampilkan dua gambar (buatan manusia vs AI) dan berdiskusi. Memberi motivasi tentang efisiensi workflow desain.",
+                memahami: "1. Mempelajari anatomi prompt (Subject, Medium, Style, Lighting).\n2. Memahami konsep hak cipta dan bias algoritma visual.",
+                mengaplikasi: "1. Menulis prompt terstruktur untuk meng-generate moodboard poster.\n2. Mengiterasi (memperbaiki) prompt berdasarkan hasil gambar (trial and error).",
+                merefleksi: "1. Menganalisis seberapa akurat hasil gambar dengan prompt yang diketik.\n2. Diskusi mengenai detail anomali pada gambar AI.",
+                penutup: "Menyusun portofolio prompt. Mengambil kesimpulan bahwa AI adalah tool brainstorming."
+            },
+            "Animasi": {
+                materi: "AI Motion Interpolation & Lip-Sync Automation",
+                tujuan: "Siswa dapat mengidentifikasi tools AI untuk mempercepat proses in-betweening frame animasi dan otomatisasi lip-sync.",
+                pemanfaatanDigital: "PC Animasi, Software Animasi (ToonBoom/Adobe Animate), Plugin AI.",
+                awal: "Apersepsi mengenai frame-rate dan alur kerja animasi tradisional vs modern.",
+                memahami: "1. Konsep Frame Interpolation (membuat gerakan lebih halus).\n2. Memahami prinsip kerja deteksi suara ke gerakan mulut (Visemes).",
+                mengaplikasi: "1. Memproses video rough-animasi dengan AI Interpolation.\n2. Mengotomatisasi lip-sync karakter menggunakan audio bahasa Indonesia.",
+                merefleksi: "1. Membandingkan hasil in-betweening manual vs AI.\n2. Mengevaluasi kekurangan AI pada sinkronisasi audio.",
+                penutup: "Render karya, evaluasi efisiensi waktu, dan refleksi mandiri."
+            },
+            "Pengembangan Perangkat Lunak & Gim (PPLG)": {
+                materi: "Dasar Pemrograman Python & Machine Learning",
+                tujuan: "Siswa mampu menulis sintaks dasar Python dan melatih model Machine Learning sederhana menggunakan platform no-code/low-code.",
+                pemanfaatanDigital: "PC Lab, Browser, Teachable Machine / Google Colab.",
+                awal: "Pendahuluan tentang AI dalam industri Game (NPC cerdas).",
+                memahami: "1. Mengenali struktur koding dasar (Variabel, Kondisi).\n2. Memahami alur kerja pengumpulan data (Dataset) untuk AI.",
+                mengaplikasi: "1. Melatih model klasifikasi gambar (misal: pedang vs tameng) di Teachable Machine.\n2. Mengekspor model AI ke dalam bentuk web-script.",
+                merefleksi: "1. Menguji akurasi model AI dengan gambar baru.\n2. Menemukan alasan mengapa AI gagal mengenali beberapa aset.",
+                penutup: "Penyusunan insight akurasi data. Asesmen akhir terkait logika pemrograman."
+            },
+            "Desain Interior dan Teknik Furnitur": {
+                materi: "AI Spatial Planning & 3D Render Generation",
+                tujuan: "Siswa dapat memanfaatkan AI untuk menghasilkan variasi tata letak ruang dan rendering cepat dari sketsa.",
+                pemanfaatanDigital: "Laptop, Software SketchUp/AutoCAD, AI Render Tools (PromeAI/Veras).",
+                awal: "Menampilkan evolusi presentasi arsitektur dari manual draft ke AI Render.",
+                memahami: "1. Memahami batasan AI dalam memperkirakan skala dan dimensi presisi.\n2. Mengenali fitur style rendering pada AI.",
+                mengaplikasi: "1. Mengunggah denah/sketsa dasar ke platform AI.\n2. Mengaplikasikan text-prompt untuk mengubah material furnitur (misal: Kayu Jati).",
+                merefleksi: "1. Membandingkan estetika hasil render AI dengan desain teknis asli.\n2. Menilai kelayakan ukuran ruang yang dihasilkan AI.",
+                penutup: "Penyusunan usulan desain final. Guru memberikan feedback."
+            },
+            "Kriya Kreatif Batik dan Tekstil": {
+                materi: "Generasi Pola Fraktal & AI Pattern Design",
+                tujuan: "Siswa memahami penggabungan logika matematika dan AI untuk mendesain motif batik kontemporer yang unik.",
+                pemanfaatanDigital: "Laptop, Browser, Midjourney / Seamless AI Pattern generator.",
+                awal: "Filosofi batik tradisional dan potensi inovasi motif menggunakan algoritma digital.",
+                memahami: "1. Memahami konsep seamless pattern (pola berulang).\n2. Mempelajari prompt untuk memasukkan unsur budaya lokal ke AI.",
+                mengaplikasi: "1. Menggunakan AI untuk menghasilkan variasi motif fraktal.\n2. Memanipulasi layout pola untuk diaplikasikan ke media kain.",
+                merefleksi: "1. Mengkurasi desain AI yang paling sesuai dengan kaidah pembatikan (tidak terlalu rumit untuk dicanting).\n2. Diskusi etika desain.",
+                penutup: "Siswa menetapkan satu desain final untuk praktik cetak/canting. Asesmen portofolio."
+            },
+            "Kriya Kreatif Kayu": {
+                materi: "Parametric Design & Koding CNC Dasar",
+                tujuan: "Siswa mengerti dasar logika G-Code untuk mesin CNC dan pemanfaatan AI dalam merancang bentuk parametrik.",
+                pemanfaatanDigital: "PC, Software CAM/CAD, AI Generator referensi bentuk.",
+                awal: "Menunjukkan perbedaan pembuatan joint kayu manual dengan mesin CNC presisi.",
+                memahami: "1. Pengenalan logika koordinat X, Y, Z dalam koding G-Code.\n2. Memahami konsep desain parametrik organik.",
+                mengaplikasi: "1. Meminta AI menghasilkan ide bentuk parametrik untuk partisi kayu.\n2. Mensimulasikan pemotongan file G-Code sederhana pada software CAM.",
+                merefleksi: "1. Mengevaluasi tingkat kesulitan realisasi desain AI pada mesin nyata.\n2. Diskusi terkait efisiensi mesin vs estetika buatan tangan.",
+                penutup: "Mengevaluasi hasil simulasi CNC dan menyimpulkan peran teknologi di industri kayu."
+            },
+            "Kriya Kreatif Logam dan Perhiasan": {
+                materi: "Generative Design untuk Perhiasan",
+                tujuan: "Siswa dapat menggunakan parameter koding dan AI generatif untuk merancang perhiasan logam dengan struktur organik.",
+                pemanfaatanDigital: "Laptop, CAD Perhiasan, AI Image Generator.",
+                awal: "Apersepsi konsep generative design pada manufaktur ringan.",
+                memahami: "1. Memahami perhitungan efisiensi bahan pada desain cincin/kalung organik.\n2. Mempelajari keyword prompt khusus material logam (Gold, Silver, Cast).",
+                mengaplikasi: "1. Menciptakan referensi cincin/kalung dengan prompt tekstur spesifik.\n2. Membuat sketch tulang punggung desain berdasar referensi AI.",
+                merefleksi: "1. Analisis kelayakan produksi (3D print & casting) dari desain visual AI.\n2. Menemukan blind-spot (desain tak masuk akal) dari AI.",
+                penutup: "Asesmen desain perhiasan. Kesimpulan tentang batas kemampuan AI pada kriya logam."
+            },
+            "Kriya Kreatif Kulit dan Imitasi": {
+                materi: "Algoritma Optimalisasi Pola Potong (Nesting)",
+                tujuan: "Siswa memahami logika algoritma 'Nesting' menggunakan AI untuk meminimalisir limbah (zero waste) bahan kulit.",
+                pemanfaatanDigital: "PC/Laptop, Software Nesting digital.",
+                awal: "Isu sustainability (keberlanjutan) lingkungan terkait limbah industri kulit.",
+                memahami: "1. Mempelajari logika ruang dan geometri pada algoritma Nesting.\n2. Memahami antarmuka pengaturan dimensi pola.",
+                mengaplikasi: "1. Memasukkan ukuran lembaran kulit virtual.\n2. Menggunakan tools berbasis algoritma untuk mengatur potongan pola tas/sepatu se-efisien mungkin.",
+                merefleksi: "1. Menghitung persentase efisiensi/penghematan bahan kulit.\n2. Membandingkan penempatan pola manual vs algoritma komputer.",
+                penutup: "Refleksi pentingnya efisiensi bahan produksi. Penugasan laporan zero waste."
+            },
+            "Seni Lukis": {
+                materi: "Neural Style Transfer & Kolaborasi Manusia-AI",
+                tujuan: "Siswa mampu memahami cara kerja algoritma dalam 'Style Transfer' dan menggunakan AI sebagai asisten ideasi lukisan.",
+                pemanfaatanDigital: "Laptop, Tablet, Platform Neural Style Transfer (Runway/DeepArt).",
+                awal: "Pemantik diskusi: 'Apakah AI adalah Seniman? Atau sekadar alat?'.",
+                memahami: "1. Memahami dasar Machine Learning dalam mengenali gaya (Style) lukisan.\n2. Mempelajari hak cipta karya lukis digital.",
+                mengaplikasi: "1. Menggabungkan foto referensi dengan gaya lukisan klasik (Van Gogh/Affandi) via AI.\n2. Menggunakan ChatGPT untuk brainstorming narasi pameran.",
+                merefleksi: "1. Menganalisis komposisi warna dan tekstur hasil racikan algoritma.\n2. Menentukan elemen mana yang akan diadaptasi ke kanvas fisik.",
+                penutup: "Penetapan sketsa kanvas. Apresiasi atas proses kreatif hybrid Manusia-AI."
+            },
+            "Informatika": {
+                materi: "Berpikir Komputasional & Dasar Analisis Data dengan AI",
+                tujuan: "Siswa mampu menerapkan konsep berpikir komputasional dan menggunakan AI untuk memvisualisasikan kumpulan data mentah.",
+                pemanfaatanDigital: "Laptop, Google Sheets/Excel, ChatGPT Advanced Data Analysis.",
+                awal: "Studi kasus bagaimana algoritma Media Sosial merekomendasikan video.",
+                memahami: "1. Mengenali jenis data (String, Integer) dan struktur tabel.\n2. Memahami logika Sorting, Filtering, dan pengelompokan data.",
+                mengaplikasi: "1. Mengunggah dataset ke dalam Spreadsheet/AI.\n2. Memberikan perintah (prompt) untuk menyaring data dan membuat representasi grafik.",
+                merefleksi: "1. Memverifikasi kebenaran grafik yang dihasilkan oleh AI dengan memeriksa data mentah.\n2. Mengidentifikasi jika ada kesimpulan yang bias atau salah.",
+                penutup: "Presentasi 'Insight' (wawasan) data. Rangkuman pentingnya validasi output AI."
+            }
+        };
+
+        const defaultJurusanData = {
+            materi: "Implementasi Teknologi pada Bidang Keahlian",
+            tujuan: "Siswa mampu memadukan teori komputasional dengan praktik spesifik pada jurusan yang dipilih.",
+            pemanfaatanDigital: "Perangkat Komputer, Internet, LMS, Platform AI Generatif",
+            awal: "Orientasi belajar dan memotivasi peserta didik tentang pentingnya adaptasi teknologi di bidang kejuruan.",
+            memahami: "1. Menggali informasi terkait teori dasar teknologi.\n2. Mengidentifikasi alat/software pendukung.",
+            mengaplikasi: "1. Merancang proyek/praktik sederhana sesuai kaidah jurusan.\n2. Mengoperasikan perangkat lunak pendukung.",
+            merefleksi: "1. Mempresentasikan hasil praktik.\n2. Mengevaluasi kekurangan dan kelebihan proses kerja.",
+            penutup: "Menyimpulkan materi, memberikan umpan balik (feedback), dan merencanakan tindak lanjut pembelajaran."
+        };
+
+        const jurusanList = [
+            "Seni Pedalangan", "Seni Musik", "Seni Teater", "Seni Tari", "Seni Karawitan",
+            "Desain Komunikasi Visual (DKV)", "Animasi", "Pengembangan Perangkat Lunak & Gim (PPLG)",
+            "Desain Interior dan Teknik Furnitur", "Kriya Kreatif Batik dan Tekstil", "Kriya Kreatif Kayu",
+            "Kriya Kreatif Logam dan Perhiasan", "Kriya Kreatif Kulit dan Imitasi", "Seni Lukis", "Informatika"
+        ];
+
+        function App() {
+            const [formData, setFormData] = useState({
+                // HEADER
+                sekolah: 'SMK Negeri 12 Surabaya',
+                namaGuru: '',
+                mapel: 'Koding dan Kecerdasan Artifisial',
+                fase: 'E (Kelas X)',
+                semester: 'Ganjil',
+                alokasi: '2 x 45 Menit (1 Pertemuan)',
+                jurusan: '',
+                
+                // IDENTIFIKASI
+                idPesertaDidik: 'Sebagian besar peserta didik telah memiliki perangkat gawai cerdas (smartphone) dan familier dengan aplikasi media sosial, namun masih di tahap pemula dalam hal pemanfaatan Artificial Intelligence (AI) untuk produktivitas. Gaya belajar bervariasi (visual, auditori, kinestetik).',
+                idMateri: '',
+                dpl: ['Penalaran Kritis', 'Kreativitas', 'Kemandirian'],
+                
+                // DESAIN PEMBELAJARAN
+                elemen: '',
+                cp: '',
+                tpKurikulum: '', 
+                lintasDisiplin: '',
+                tujuan: '',
+                topik: '',
+                praktikPedagogis: 'Project Based Learning (PjBL) terintegrasi TPACK (Technological Pedagogical Content Knowledge)',
+                kemitraan: 'Bekerjasama dengan guru kejuruan, serta mengeksplorasi referensi dari platform industri kreatif digital.',
+                lingkungan: 'Ruang Lab Komputer / Studio Jurusan, didukung dengan konektivitas internet dan proyektor presentasi.',
+                pemanfaatanDigital: '',
+
+                // PENGALAMAN BELAJAR
+                awal: '',
+                intiMemahami: '',
+                intiMengaplikasi: '',
+                intiMerefleksi: '',
+                penutup: '',
+
+                // ASESMEN
+                asesmenAwal: 'Pertanyaan pemantik lisan mengenai pemahaman awal siswa tentang Kecerdasan Artifisial dan penerapannya di jurusan mereka.',
+                asesmenProses: 'Observasi keaktifan diskusi, kemampuan menyusun prompt/koding dasar, dan kolaborasi antar teman (Assessment for Learning).',
+                asesmenAkhir: 'Penilaian hasil akhir (produk digital/karya) dan presentasi singkat (Assessment of Learning).'
+            });
+
+            const [isGenerated, setIsGenerated] = useState(false);
+
+            const handleCheckboxChange = (option) => {
+                setFormData(prev => {
+                const newDpl = prev.dpl.includes(option) 
+                    ? prev.dpl.filter(item => item !== option) 
+                    : [...prev.dpl, option];
+                return { ...prev, dpl: newDpl };
+                });
+            };
+
+            const updateDynamicContent = (newElemen, newTp, newJurusan) => {
+                const elemenData = dataKurikulum.find(item => item.elemen === newElemen);
+                const eMateri = elemenData ? elemenData.materi : '';
+                const eCp = elemenData ? elemenData.cp : '';
+
+                const jData = jurusanData[newJurusan] || defaultJurusanData;
+
+                const combinedIdMateri = `Materi bersifat aplikatif (Praktik Digital). Fokus pada pencapaian pemahaman teori dasar (${newElemen || 'Konsep KKA'}) dan relevansinya langsung dengan proyek praktik di bidang ${newJurusan || 'Kejuruan'}.`;
+                const combinedTopik = `${eMateri ? eMateri + '\n' : ''}${jData.materi ? 'Fokus: ' + jData.materi : ''}`;
+                const combinedTujuan = `1. ${newTp || '(Pilih Elemen & ATP Kurikulum)'}\n2. ${jData.tujuan}`;
+
+                setFormData(prev => ({
+                ...prev,
+                elemen: newElemen,
+                cp: eCp,
+                tpKurikulum: newTp,
+                jurusan: newJurusan,
+                idMateri: combinedIdMateri,
+                lintasDisiplin: newJurusan ? `Konsentrasi Keahlian ${newJurusan}` : '',
+                tujuan: combinedTujuan,
+                topik: combinedTopik,
+                pemanfaatanDigital: jData.pemanfaatanDigital,
+                awal: jData.awal,
+                intiMemahami: jData.memahami,
+                intiMengaplikasi: jData.mengaplikasi,
+                intiMerefleksi: jData.merefleksi,
+                penutup: jData.penutup
+                }));
+            };
+
+            const handleElemenChange = (e) => {
+                const selectedElemen = e.target.value;
+                const elemenData = dataKurikulum.find(item => item.elemen === selectedElemen);
+                const defaultTp = elemenData ? elemenData.tp[0] : '';
+                updateDynamicContent(selectedElemen, defaultTp, formData.jurusan);
+            };
+
+            const handleJurusanChange = (e) => {
+                const selectedJurusan = e.target.value;
+                updateDynamicContent(formData.elemen, formData.tpKurikulum, selectedJurusan);
+            };
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const exportToWord = () => {
+                if(!formData.namaGuru || !formData.jurusan) {
+                    alert("Harap isi Nama Guru dan pilih Jurusan terlebih dahulu!");
+                    return;
+                }
+
+                const dplString = DPL_OPTIONS.map(opt => 
+                    `<div>${formData.dpl.includes(opt) ? '☑' : '☐'} ${opt}</div>`
+                ).join('');
+
+                const headerHTML = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Perencanaan Pembelajaran Mendalam</title>
+                <style>
+                body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.3; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 20px; table-layout: fixed; }
+                th, td { border: 1px solid black; padding: 6px 8px; vertical-align: top; }
+                th { background-color: #f0f0f0; font-weight: bold; text-align: left; }
+                .text-center { text-align: center; }
+                .kop-title { font-size: 14pt; font-weight: bold; text-align: center; margin-bottom: 20px; text-transform: uppercase; }
+                .pre-wrap { white-space: pre-wrap; }
+                .col-left { width: 25%; font-weight: bold; background-color: #fafafa; }
+                .col-title { width: 15%; font-weight: bold; text-align: center; background-color: #e2e8f0; vertical-align: middle; }
+                </style>
+                </head><body>`;
+
+                const contentHTML = `
+                <div class="kop-title">PERENCANAAN PEMBELAJARAN MENDALAM</div>
+
+                <table>
+                    <tr><td class="col-left">SEKOLAH</td><td>${formData.sekolah}</td></tr>
+                    <tr><td class="col-left">NAMA GURU</td><td>${formData.namaGuru}</td></tr>
+                    <tr><td class="col-left">MATA PELAJARAN</td><td>${formData.mapel}</td></tr>
+                    <tr><td class="col-left">KELAS / SEMESTER</td><td>${formData.fase} / ${formData.semester}</td></tr>
+                    <tr><td class="col-left">ALOKASI WAKTU</td><td>${formData.alokasi}</td></tr>
+                </table>
+
+                <table>
+                    <tr>
+                    <td class="col-title" rowspan="3">IDENTIFIKASI</td>
+                    <td class="col-left">Peserta Didik</td>
+                    <td>${formData.idPesertaDidik}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Materi Pelajaran</td>
+                    <td>${formData.idMateri}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Dimensi Profil Lulusan (DPL)</td>
+                    <td>${dplString}</td>
+                    </tr>
+                </table>
+
+                <table>
+                    <tr>
+                    <td class="col-title" rowspan="8">DESAIN PEMBELAJARAN</td>
+                    <td class="col-left">Capaian Pembelajaran</td>
+                    <td>${formData.cp || '-'}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Lintas Disiplin Ilmu</td>
+                    <td>${formData.lintasDisiplin}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Tujuan Pembelajaran</td>
+                    <td class="pre-wrap">${formData.tujuan}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Topik Pembelajaran</td>
+                    <td class="pre-wrap">${formData.topik}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Praktik Pedagogis</td>
+                    <td>${formData.praktikPedagogis}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Kemitraan Pembelajaran</td>
+                    <td>${formData.kemitraan}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Lingkungan Pembelajaran</td>
+                    <td>${formData.lingkungan}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Pemanfaatan Digital</td>
+                    <td>${formData.pemanfaatanDigital}</td>
+                    </tr>
+                </table>
+
+                <table>
+                    <tr>
+                    <td class="col-title" rowspan="5">PENGALAMAN BELAJAR</td>
+                    <td colspan="2">
+                        <b>AWAL (Berkesadaran, Bermakna, Menggembirakan)</b><br/>
+                        ${formData.awal}
+                    </td>
+                    </tr>
+                    <tr>
+                    <td style="width: 15%; text-align:center; font-weight:bold; background-color: #fafafa; vertical-align: middle;" rowspan="3">INTI</td>
+                    <td><b>Memahami:</b><br/> <span class="pre-wrap">${formData.intiMemahami}</span></td>
+                    </tr>
+                    <tr>
+                    <td><b>Mengaplikasi:</b><br/> <span class="pre-wrap">${formData.intiMengaplikasi}</span></td>
+                    </tr>
+                    <tr>
+                    <td><b>Merefleksi:</b><br/> <span class="pre-wrap">${formData.intiMerefleksi}</span></td>
+                    </tr>
+                    <tr>
+                    <td colspan="2">
+                        <b>PENUTUP</b><br/>
+                        ${formData.penutup}
+                    </td>
+                    </tr>
+                </table>
+
+                <table>
+                    <tr>
+                    <td class="col-title" rowspan="3">ASESMEN PEMBELAJARAN</td>
+                    <td class="col-left">Asesmen Awal</td>
+                    <td>${formData.asesmenAwal}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Asesmen Proses</td>
+                    <td>${formData.asesmenProses}</td>
+                    </tr>
+                    <tr>
+                    <td class="col-left">Asesmen Akhir</td>
+                    <td>${formData.asesmenAkhir}</td>
+                    </tr>
+                </table>
+
+                <div style="page-break-before: always;"></div>
+                <p style="font-weight:bold;">Rubrik Penilaian Praktik (Produk Digital / Demonstrasi AI):</p>
+                <table>
+                    <tr>
+                    <th>Indikator</th>
+                    <th>Baru Memulai</th>
+                    <th>Berkembang</th>
+                    <th>Cakap</th>
+                    <th>Mahir</th>
+                    </tr>
+                    <tr>
+                    <td><b>Pemahaman Konsep AI/Koding</b></td>
+                    <td>Memerlukan bimbingan penuh untuk memahami fungsi alat digital.</td>
+                    <td>Memahami konsep dasar namun kesulitan membedakan fungsi alat.</td>
+                    <td>Mampu memilih fungsi alat digital/AI yang tepat.</td>
+                    <td>Sangat menguasai konsep dan menganalisis kelebihan alat.</td>
+                    </tr>
+                    <tr>
+                    <td><b>Keterampilan Praktik/Produksi</b></td>
+                    <td>Praktik belum berhasil dijalankan.</td>
+                    <td>Praktik berhasil, namun banyak kesalahan teknis.</td>
+                    <td>Praktik berjalan baik, sesuai dengan standar tugas.</td>
+                    <td>Praktik sangat memuaskan, kreatif, dan melebihi standar.</td>
+                    </tr>
+                    <tr>
+                    <td><b>Refleksi & Etika</b></td>
+                    <td>Belum memperhatikan etika digital.</td>
+                    <td>Kesadaran etika digital masih dangkal.</td>
+                    <td>Menerapkan prinsip etika digital dasar.</td>
+                    <td>Sangat kritis mengevaluasi etika dan dampak sosial.</td>
+                    </tr>
+                </table>
+
+                <br><br>
+                <table style="border: none; width: 100%;">
+                    <tr>
+                    <td style="border: none; width: 60%;"></td>
+                    <td style="border: none; width: 40%; text-align: center;">
+                        <p>Surabaya, ${new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        <p>Guru Mata Pelajaran,</p>
+                        <br><br><br><br>
+                        <p><b><u>${formData.namaGuru || '...........................................'}</u></b></p>
+                    </td>
+                    </tr>
+                </table>
+                `;
+
+                const footerHTML = "</body></html>";
+                const fullHTML = headerHTML + contentHTML + footerHTML;
+
+                const blob = new Blob(['\ufeff', fullHTML], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                
+                const safeNama = formData.namaGuru.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'guru';
+                const safeJurusan = formData.jurusan.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'jurusan';
+                link.download = `RPM_Mendalam_${safeJurusan}_${safeNama}.doc`;
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                setIsGenerated(true);
+                setTimeout(() => setIsGenerated(false), 3000);
+            };
+
+            return (
+                <div>
+                <header className="bg-slate-900 text-white shadow-lg sticky top-0 z-10">
+                    <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                        <div className="bg-indigo-500 p-2 rounded-lg flex-shrink-0">
+                        <i className="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                        </div>
+                        <div>
+                        <h1 className="text-xl font-bold leading-tight tracking-wide text-indigo-100">RPM Generator</h1>
+                        <p className="text-slate-400 text-xs tracking-wider uppercase">SMKN 12 Surabaya • AI & Koding</p>
+                        </div>
+                    </div>
+                    <div className="mt-4 sm:mt-0 flex space-x-3">
+                        <button onClick={exportToWord} className={`flex items-center px-5 py-2.5 rounded-md font-bold text-sm shadow-md transition-all ${isGenerated ? 'bg-green-500 hover:bg-green-400 text-slate-900' : 'bg-indigo-600 hover:bg-indigo-500 text-white'}`}>
+                        {isGenerated ? <><i className="fa-solid fa-circle-check mr-2"></i> Tersimpan</> : <><i className="fa-solid fa-download mr-2"></i> Download MS Word (.doc)</>}
+                        </button>
+                    </div>
+                    </div>
+                </header>
+
+                <main className="max-w-[1400px] mx-auto px-4 py-6 sm:px-6 lg:px-8">
+                    <div className="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6 rounded-r-lg shadow-sm">
+                    <div className="flex">
+                        <i className="fa-solid fa-cog text-indigo-500 text-xl mr-3 mt-0.5"></i>
+                        <p className="text-sm text-indigo-900">
+                        <strong>Sistem Cerdas Aktif:</strong> Pilih <b>Jurusan</b> dan <b>Elemen Pembelajaran</b>. Form di bawah ini akan terisi otomatis mengikuti struktur matriks <i>Perencanaan Pembelajaran Mendalam</i> secara presisi (termasuk pengalaman belajar Awal, Inti, dan Penutup).
+                        </p>
+                    </div>
+                    </div>
+
+                    <div className="flex flex-col lg:flex-row gap-6">
+                    
+                    {/* LEFT PANEL: Form Inputs */}
+                    <div className="w-full lg:w-1/2 flex flex-col space-y-6">
+                        
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 font-semibold text-slate-700 flex items-center">
+                            <i className="fa-solid fa-user text-slate-400 mr-2"></i> Info Dasar & Target Kurikulum
+                        </div>
+                        <div className="p-5 space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Nama Guru</label>
+                                <input type="text" name="namaGuru" value={formData.namaGuru} onChange={handleChange} placeholder="Nama beserta gelar..." className="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Kelas / Semester</label>
+                                <div className="flex gap-2">
+                                <select name="fase" value={formData.fase} onChange={handleChange} className="w-1/2 px-2 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none"><option>E (Kelas X)</option><option>F (Kelas XI)</option><option>F (Kelas XII)</option></select>
+                                <select name="semester" value={formData.semester} onChange={handleChange} className="w-1/2 px-2 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none"><option>Ganjil</option><option>Genap</option></select>
+                                </div>
+                            </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Elemen CP (Sesuai PDF)</label>
+                                <select name="elemen" value={formData.elemen} onChange={handleElemenChange} className="w-full px-3 py-2 border-2 border-indigo-200 bg-indigo-50 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none font-semibold text-indigo-900">
+                                <option value="" disabled>-- Pilih Elemen --</option>
+                                {dataKurikulum.map((item, idx) => <option key={idx} value={item.elemen}>{item.elemen}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Jurusan Terapan</label>
+                                <select name="jurusan" value={formData.jurusan} onChange={handleJurusanChange} className="w-full px-3 py-2 border-2 border-emerald-200 bg-emerald-50 rounded text-sm focus:ring-1 focus:ring-emerald-500 outline-none font-semibold text-emerald-900">
+                                <option value="" disabled>-- Pilih Jurusan --</option>
+                                {jurusanList.map(j => <option key={j} value={j}>{j}</option>)}
+                                </select>
+                            </div>
+                            </div>
+                            
+                            {formData.elemen && (
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Pilih Alur Tujuan Pembelajaran (ATP)</label>
+                                <select name="tpKurikulum" value={formData.tpKurikulum} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none bg-white">
+                                {dataKurikulum.find(i => i.elemen === formData.elemen)?.tp.map((tp, idx) => <option key={idx} value={tp}>{tp}</option>)}
+                                </select>
+                            </div>
+                            )}
+                        </div>
+                        </div>
+
+                        {/* Tahap 1: IDENTIFIKASI */}
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 font-semibold text-slate-700 flex items-center">
+                            <i className="fa-solid fa-file-signature text-slate-400 mr-2"></i> Tahap 1: Identifikasi Pembelajaran
+                        </div>
+                        <div className="p-5 space-y-4">
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Identifikasi Peserta Didik</label>
+                            <textarea rows="2" name="idPesertaDidik" value={formData.idPesertaDidik} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none" />
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Identifikasi Materi Pelajaran</label>
+                            <textarea rows="2" name="idMateri" value={formData.idMateri} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 outline-none" />
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-2">Dimensi Profil Lulusan (Pilih yang relevan)</label>
+                            <div className="grid grid-cols-2 gap-2">
+                                {DPL_OPTIONS.map(opt => (
+                                <label key={opt} className="flex items-center space-x-2 text-sm cursor-pointer hover:bg-slate-50 p-1 rounded">
+                                    <input type="checkbox" checked={formData.dpl.includes(opt)} onChange={() => handleCheckboxChange(opt)} className="rounded text-indigo-600 focus:ring-indigo-500" />
+                                    <span>{opt}</span>
+                                </label>
+                                ))}
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        {/* Tahap 2: DESAIN PEMBELAJARAN */}
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 font-semibold text-slate-700 flex items-center">
+                            <i className="fa-solid fa-layer-group text-slate-400 mr-2"></i> Tahap 2: Desain Pembelajaran
+                        </div>
+                        <div className="p-5 space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Lintas Disiplin Ilmu</label>
+                                <input type="text" name="lintasDisiplin" value={formData.lintasDisiplin} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Praktik Pedagogis</label>
+                                <input type="text" name="praktikPedagogis" value={formData.praktikPedagogis} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Tujuan Pembelajaran (Kurikulum + Jurusan)</label>
+                            <textarea rows="3" name="tujuan" value={formData.tujuan} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none whitespace-pre-wrap" />
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Topik / Materi Pembelajaran</label>
+                            <textarea rows="3" name="topik" value={formData.topik} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none whitespace-pre-wrap" />
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Kemitraan</label>
+                                <textarea rows="2" name="kemitraan" value={formData.kemitraan} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">Lingkungan Pembelajaran</label>
+                                <textarea rows="2" name="lingkungan" value={formData.lingkungan} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Pemanfaatan Digital</label>
+                            <input type="text" name="pemanfaatanDigital" value={formData.pemanfaatanDigital} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                        </div>
+                        </div>
+
+                        {/* Tahap 3: PENGALAMAN BELAJAR */}
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 font-semibold text-slate-700 flex items-center">
+                            <i className="fa-solid fa-chart-line text-slate-400 mr-2"></i> Tahap 3: Pengalaman Belajar
+                        </div>
+                        <div className="p-5 space-y-4">
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">AWAL (Orientasi & Motivasi)</label>
+                            <textarea rows="2" name="awal" value={formData.awal} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none bg-blue-50" />
+                            </div>
+                            
+                            <div className="pl-4 border-l-2 border-indigo-200 space-y-3 py-2">
+                            <h4 className="text-xs font-bold text-indigo-800 uppercase tracking-wide">Kegiatan Inti</h4>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">1. Memahami</label>
+                                <textarea rows="2" name="intiMemahami" value={formData.intiMemahami} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none whitespace-pre-wrap" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">2. Mengaplikasi</label>
+                                <textarea rows="2" name="intiMengaplikasi" value={formData.intiMengaplikasi} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none whitespace-pre-wrap" />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-slate-500 mb-1">3. Merefleksi</label>
+                                <textarea rows="2" name="intiMerefleksi" value={formData.intiMerefleksi} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none whitespace-pre-wrap" />
+                            </div>
+                            </div>
+
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">PENUTUP (Kesimpulan & Asesmen Mandiri)</label>
+                            <textarea rows="2" name="penutup" value={formData.penutup} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none bg-blue-50" />
+                            </div>
+                        </div>
+                        </div>
+
+                        {/* Tahap 4: ASESMEN */}
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3 font-semibold text-slate-700 flex items-center">
+                            <i className="fa-solid fa-book text-slate-400 mr-2"></i> Tahap 4: Asesmen Pembelajaran
+                        </div>
+                        <div className="p-5 space-y-4">
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Asesmen Awal</label>
+                            <input type="text" name="asesmenAwal" value={formData.asesmenAwal} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Asesmen Proses</label>
+                            <input type="text" name="asesmenProses" value={formData.asesmenProses} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            <div>
+                            <label className="block text-xs font-bold text-slate-500 mb-1">Asesmen Akhir</label>
+                            <input type="text" name="asesmenAkhir" value={formData.asesmenAkhir} onChange={handleChange} className="w-full px-3 py-2 border border-slate-300 rounded text-sm outline-none" />
+                            </div>
+                            <p className="text-[10px] text-slate-400 mt-2 italic">*Rubrik penilaian keterampilan otomatis di-generate di halaman terakhir file Word.</p>
+                        </div>
+                        </div>
+
+                    </div>
+
+                    {/* RIGHT PANEL: Live Preview */}
+                    <div className="w-full lg:w-1/2">
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-24">
+                        <h2 className="text-sm font-bold border-b pb-3 mb-4 flex items-center justify-between text-slate-700 uppercase tracking-wide">
+                            <span className="flex items-center"><i className="fa-solid fa-file-lines text-indigo-500 mr-2"></i> Preview Dokumen Word</span>
+                        </h2>
+                        
+                        <div className="bg-slate-50 border border-slate-300 rounded p-6 overflow-y-auto text-[11px] leading-relaxed font-serif text-slate-800" style={{ maxHeight: 'calc(100vh - 200px)' }}>
+                            <div className="text-center font-bold mb-6">
+                            <p className="text-sm tracking-widest mb-4">PERENCANAAN PEMBELAJARAN MENDALAM</p>
+                            </div>
+                            
+                            <table className="w-full mb-6 border-collapse border border-slate-400">
+                            <tbody>
+                                <tr><td className="border border-slate-400 p-1.5 w-1/4 bg-slate-200 font-bold uppercase">Sekolah</td><td className="border border-slate-400 p-1.5">{formData.sekolah}</td></tr>
+                                <tr><td className="border border-slate-400 p-1.5 bg-slate-200 font-bold uppercase">Nama Guru</td><td className="border border-slate-400 p-1.5">{formData.namaGuru || '...'}</td></tr>
+                                <tr><td className="border border-slate-400 p-1.5 bg-slate-200 font-bold uppercase">Mata Pelajaran</td><td className="border border-slate-400 p-1.5">{formData.mapel}</td></tr>
+                                <tr><td className="border border-slate-400 p-1.5 bg-slate-200 font-bold uppercase">Kelas / SMT</td><td className="border border-slate-400 p-1.5">{formData.fase} / {formData.semester}</td></tr>
+                                <tr><td className="border border-slate-400 p-1.5 bg-slate-200 font-bold uppercase">Alokasi Waktu</td><td className="border border-slate-400 p-1.5">{formData.alokasi}</td></tr>
+                            </tbody>
+                            </table>
+
+                            <div className="mb-4">
+                            <div className="bg-slate-300 font-bold p-1.5 border border-slate-400 uppercase text-center">Identifikasi</div>
+                            <div className="border border-t-0 border-slate-400 p-2">
+                                <p><b>Peserta Didik:</b> {formData.idPesertaDidik}</p>
+                                <p className="mt-1"><b>Materi Pelajaran:</b> {formData.idMateri}</p>
+                                <p className="mt-1"><b>DPL:</b> {formData.dpl.join(', ') || '-'}</p>
+                            </div>
+                            </div>
+
+                            <div className="mb-4">
+                            <div className="bg-slate-300 font-bold p-1.5 border border-slate-400 uppercase text-center">Desain Pembelajaran</div>
+                            <div className="border border-t-0 border-slate-400 p-2 grid grid-cols-[100px_1fr] gap-x-2 gap-y-1">
+                                <div className="font-bold">Capaian:</div><div>{formData.cp || '-'}</div>
+                                <div className="font-bold">Disiplin:</div><div>{formData.lintasDisiplin || '-'}</div>
+                                <div className="font-bold pt-1">Tujuan:</div><div className="whitespace-pre-wrap pt-1">{formData.tujuan || '-'}</div>
+                                <div className="font-bold pt-1">Topik:</div><div className="whitespace-pre-wrap pt-1">{formData.topik || '-'}</div>
+                                <div className="font-bold pt-1">Digital:</div><div className="pt-1">{formData.pemanfaatanDigital || '-'}</div>
+                            </div>
+                            </div>
+
+                            <div className="mb-4">
+                            <div className="bg-slate-300 font-bold p-1.5 border border-slate-400 uppercase text-center">Pengalaman Belajar</div>
+                            <div className="border border-t-0 border-slate-400 p-2">
+                                <p className="font-bold">AWAL</p>
+                                <p className="pl-2 mb-2">{formData.awal || '-'}</p>
+                                
+                                <p className="font-bold text-indigo-700 border-t border-slate-200 pt-2">INTI</p>
+                                <div className="pl-2 mb-2">
+                                <p><b>Memahami:</b></p>
+                                <p className="pl-2 whitespace-pre-wrap">{formData.intiMemahami || '-'}</p>
+                                <p className="mt-1"><b>Mengaplikasi:</b></p>
+                                <p className="pl-2 whitespace-pre-wrap">{formData.intiMengaplikasi || '-'}</p>
+                                <p className="mt-1"><b>Merefleksi:</b></p>
+                                <p className="pl-2 whitespace-pre-wrap">{formData.intiMerefleksi || '-'}</p>
+                                </div>
+
+                                <p className="font-bold border-t border-slate-200 pt-2">PENUTUP</p>
+                                <p className="pl-2">{formData.penutup || '-'}</p>
+                            </div>
+                            </div>
+
+                        </div>
+                        </div>
+                    </div>
+
+                    </div>
+                </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
