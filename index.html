@@ -5,17 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RPM Generator SMKN 12 Surabaya</title>
     
+    <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Load React & ReactDOM via CDN -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Load Babel for compiling JSX in the browser -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans">
+<body class="bg-slate-50 text-slate-800 font-sans">
     <div id="root"></div>
 
     <script type="text/babel">
+        // Menggunakan React Hooks dari objek global
         const { useState, useEffect } = React;
 
         const DPL_OPTIONS = [
@@ -385,6 +390,10 @@
                 th { background-color: #f0f0f0; font-weight: bold; text-align: left; }
                 .text-center { text-align: center; }
                 .kop-title { font-size: 14pt; font-weight: bold; text-align: center; margin-bottom: 20px; text-transform: uppercase; }
+                .kop { text-align: center; border-bottom: 3px solid black; padding-bottom: 10px; margin-bottom: 20px; }
+                .kop h1 { font-size: 16pt; margin: 0; font-weight: bold; }
+                .kop h2 { font-size: 14pt; margin: 0; font-weight: bold; }
+                .kop p { margin: 0 0 5px 0; }
                 .pre-wrap { white-space: pre-wrap; }
                 .col-left { width: 25%; font-weight: bold; background-color: #fafafa; }
                 .col-title { width: 15%; font-weight: bold; text-align: center; background-color: #e2e8f0; vertical-align: middle; }
@@ -392,6 +401,13 @@
                 </head><body>`;
 
                 const contentHTML = `
+                <div class="kop">
+                    <h1>PEMERINTAH PROVINSI JAWA TIMUR</h1>
+                    <h1>DINAS PENDIDIKAN</h1>
+                    <h2>SMK NEGERI 12 SURABAYA</h2>
+                    <p>Jl Siwalankerto Permai 1A Surabaya</p>
+                </div>
+
                 <div class="kop-title">PERENCANAAN PEMBELAJARAN MENDALAM</div>
 
                 <table>
@@ -781,6 +797,13 @@
                         </h2>
                         
                         <div className="bg-slate-50 border border-slate-300 rounded p-6 overflow-y-auto text-[11px] leading-relaxed font-serif text-slate-800" style={{ maxHeight: 'calc(100vh - 200px)' }}>
+                            <div className="text-center mb-6">
+                                <h1 className="font-bold text-sm m-0 leading-tight">PEMERINTAH PROVINSI JAWA TIMUR</h1>
+                                <h1 className="font-bold text-sm m-0 leading-tight">DINAS PENDIDIKAN</h1>
+                                <h2 className="font-bold text-[13px] m-0 leading-tight">SMK NEGERI 12 SURABAYA</h2>
+                                <p className="text-[10px] m-0 border-b-2 border-black pb-2 mb-2">Jl Siwalankerto Permai 1A Surabaya</p>
+                            </div>
+
                             <div className="text-center font-bold mb-6">
                             <p className="text-sm tracking-widest mb-4">PERENCANAAN PEMBELAJARAN MENDALAM</p>
                             </div>
